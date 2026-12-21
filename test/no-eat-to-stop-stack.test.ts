@@ -99,7 +99,7 @@ describe('NoEatToStopStack', () => {
     it('should create API handler Lambda functions', () => {
       template.hasResourceProperties('AWS::Lambda::Function', {
         FunctionName: 'noeatstop-api-test',
-        Runtime: 'nodejs18.x',
+        Runtime: 'nodejs24.x',
       });
     });
 

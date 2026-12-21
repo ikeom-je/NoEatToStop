@@ -343,7 +343,7 @@ export class NoEatToStopStack extends cdk.Stack {
     // API Lambda 関数
     const apiHandler = new lambda.Function(this, 'ApiHandler', {
       functionName: `noeatstop-api-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.createMealSession',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -358,7 +358,7 @@ export class NoEatToStopStack extends cdk.Stack {
     const createSessionFn = apiHandler;
     const getSessionFn = new lambda.Function(this, 'GetSessionHandler', {
       functionName: `noeatstop-get-session-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getMealSession',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -371,7 +371,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const createStateFn = new lambda.Function(this, 'CreateStateHandler', {
       functionName: `noeatstop-create-state-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.createEatingState',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -384,7 +384,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getStatesFn = new lambda.Function(this, 'GetStatesHandler', {
       functionName: `noeatstop-get-states-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getEatingStates',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -397,7 +397,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getSettingFn = new lambda.Function(this, 'GetSettingHandler', {
       functionName: `noeatstop-get-setting-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getSetting',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -410,7 +410,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const updateSettingFn = new lambda.Function(this, 'UpdateSettingHandler', {
       functionName: `noeatstop-update-setting-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.updateSetting',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -423,7 +423,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getLatestFrameFn = new lambda.Function(this, 'GetLatestFrameHandler', {
       functionName: `noeatstop-get-latest-frame-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getLatestFrame',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -436,7 +436,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getLatestAnalyzedFrameFn = new lambda.Function(this, 'GetLatestAnalyzedFrameHandler', {
       functionName: `noeatstop-get-latest-analyzed-frame-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getLatestAnalyzedFrame',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -491,7 +491,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getChewingStatesFn = new lambda.Function(this, 'GetChewingStatesHandler', {
       functionName: `noeatstop-get-chewing-states-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getChewingStates',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -511,7 +511,7 @@ export class NoEatToStopStack extends cdk.Stack {
     // TV Control Events API
     const getTVControlEventsFn = new lambda.Function(this, 'GetTVControlEventsHandler', {
       functionName: `noeatstop-get-tv-control-events-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getTVControlEvents',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -527,7 +527,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const sendTVCommandFn = new lambda.Function(this, 'SendTVCommandHandler', {
       functionName: `noeatstop-send-tv-command-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.sendTVCommand',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -558,7 +558,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const handleFrameUploadFn = new lambda.Function(this, 'HandleFrameUploadHandler', {
       functionName: `noeatstop-handle-frame-upload-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.handleFrameUpload',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -579,7 +579,7 @@ export class NoEatToStopStack extends cdk.Stack {
     // Frame History API
     const getFrameHistoryFn = new lambda.Function(this, 'GetFrameHistoryHandler', {
       functionName: `noeatstop-get-frame-history-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getFrameHistory',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -601,7 +601,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const saveLabelFn = new lambda.Function(this, 'SaveLabelHandler', {
       functionName: `noeatstop-save-label-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.saveLabel',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -614,7 +614,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getLabelsFn = new lambda.Function(this, 'GetLabelsHandler', {
       functionName: `noeatstop-get-labels-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getLabels',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -627,7 +627,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const deleteLabelFn = new lambda.Function(this, 'DeleteLabelHandler', {
       functionName: `noeatstop-delete-label-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.deleteLabel',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -652,7 +652,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const getFrameChangeEventsFn = new lambda.Function(this, 'GetFrameChangeEventsHandler', {
       functionName: `noeatstop-get-frame-changes-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.getFrameChangeEvents',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -741,7 +741,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const chewingStateHandlerFn = new lambda.Function(this, 'ChewingStateHandler', {
       functionName: `noeatstop-chewing-state-handler-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.handleChewingState',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -784,7 +784,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const tvControlHandlerFn = new lambda.Function(this, 'TVControlEventHandler', {
       functionName: `noeatstop-tv-control-handler-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.handleTVControlEvent',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
@@ -826,7 +826,7 @@ export class NoEatToStopStack extends cdk.Stack {
 
     const frameChangeHandlerFn = new lambda.Function(this, 'FrameChangeEventHandler', {
       functionName: `noeatstop-frame-change-handler-${stage}`,
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'dist/lib/lambda/api-handlers.handleFrameChange',
       code: lambda.Code.fromAsset('.', {
         exclude: ['node_modules', 'cdk.out', 'test', 'frontend', '.git'],
